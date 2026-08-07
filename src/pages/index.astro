@@ -1,0 +1,134 @@
+---
+const party = {
+	name: 'Mia Isabella Vidal Mijares',
+	displayName: 'Mia Isabella',
+	date: 'Domingo, 16 de agosto de 2026',
+	time: '3:00 p. m.',
+	location: 'Ver la ubicación de la celebración',
+	mapUrl: 'https://maps.app.goo.gl/bJF9kzXTS4cCArTo9',
+};
+
+const monthStories = [
+	['Llegaste a nuestra vida', 'Y todo cambió de la manera más hermosa.'],
+	['Te fuimos conociendo', 'Cada mirada tuya nos llenó el corazón.'],
+	['Tus primeras sonrisas', 'Iluminaron todos nuestros días.'],
+	['Un mundo por descubrir', 'Tus ojitos curiosos no se perdían de nada.'],
+	['Tus pequeñas aventuras', 'Cada día traía algo nuevo.'],
+	['Mitad de un año de amor', 'Y cada momento contigo fue un regalo.'],
+	['Creciendo a tu ritmo', 'Con pasos pequeños y sueños enormes.'],
+	['Risas que contagian', 'Tu alegría se volvió nuestra favorita.'],
+	['Pequeña exploradora', 'Todo era nuevo y maravilloso a tu lado.'],
+	['Más abrazos, más amor', 'Nuestros días se llenaron de ternura.'],
+	['Casi un añito', 'Esperando celebrar el primer capítulo de tu historia.'],
+];
+
+const months = Array.from({ length: 12 }, (_, index) => ({
+	number: String(index + 1).padStart(2, '0'),
+	label: `Mes ${index + 1}`,
+	placeholder: `Foto del mes ${index + 1}`,
+	frame: `frame-${index % 4}`,
+	title: monthStories[index]?.[0],
+	message: monthStories[index]?.[1],
+}));
+
+const animalBreaks: Record<number, { image: string; alt: string; note: string }> = {
+	3: { image: '/images/conejito-mia.png', alt: 'Ilustración de un conejito entre flores', note: 'Tres meses de dulzura' },
+	6: { image: '/images/zorrito-mia.png', alt: 'Ilustración de un zorrito entre flores', note: 'Seis meses de descubrimientos' },
+	9: { image: '/images/venadito-mia.png', alt: 'Ilustración de un venadito entre flores', note: 'Nueve meses de momentos inolvidables' },
+};
+---
+
+<!doctype html>
+<html lang="es-MX">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={`Un año de momentos para recordar con ${party.name}.`} />
+		<title>El primer año de {party.name}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<main>
+			<section class="hero" aria-labelledby="invitation-title">
+				<div class="hero-copy">
+					<p class="eyebrow">La historia de su primer año</p>
+					<p class="join-us">Doce meses llenos de amor</p>
+					<h1 id="invitation-title">El primer año<br />de <em>Mia Isabella</em></h1>
+					<p class="hero-note">Acompáñanos en un pequeño recorrido por los momentos que hicieron de este año algo inolvidable.</p>
+				</div>
+				<img class="hero-animals" src="/images/bosque-mia.png" alt="Ilustración de un conejito, un zorrito y un venadito entre flores silvestres" />
+			</section>
+
+			<section class="timeline" id="timeline" aria-labelledby="timeline-title">
+				<header class="timeline-heading">
+					<span>✿</span>
+					<p class="eyebrow">Capítulo por capítulo</p>
+					<h2 id="timeline-title">Un año para atesorar</h2>
+					<p>Cada mes dejó una nueva sonrisa, una aventura y un recuerdo para siempre.</p>
+				</header>
+
+				<div class="timeline-list">
+					{months.map((month, index) => (
+						<>
+							<article class:list={['month-card', month.frame, { 'is-even': index % 2 === 1, 'month-twelve': month.number === '12' }]}>
+								<div class="month-count" aria-hidden="true">{month.number}</div>
+								{month.number !== '12' && <div class="month-photo"><span>{month.placeholder}</span></div>}
+								<div class="month-copy">
+									<p class="eyebrow">{month.label}</p>
+									{month.number === '12' ? (
+										<><h3>{party.displayName}<br /><em>¡cumple un año!</em></h3><p>Y la aventura más bonita apenas comienza.</p></>
+									) : (
+										<><h3>{month.title}</h3><p>{month.message}</p></>
+									)}
+								</div>
+							</article>
+							{animalBreaks[index + 1] && (
+								<figure class="animal-pause">
+									<img src={animalBreaks[index + 1].image} alt={animalBreaks[index + 1].alt} loading="lazy" />
+									<figcaption>{animalBreaks[index + 1].note}</figcaption>
+								</figure>
+							)}
+						</>
+					))}
+				</div>
+			</section>
+
+			<section class="details" aria-label="Detalles de la celebración">
+				<div class="section-heading"><span>✿</span><p>La celebración continúa</p></div>
+				<div class="date-card">
+					<div><span class="label">Cuándo</span><strong>{party.date}</strong><span>{party.time}</span></div>
+					<div class="divider"></div>
+					<div><span class="label">Dónde</span><strong>{party.location}</strong><a href={party.mapUrl} target="_blank" rel="noreferrer">Ver en Google Maps ↗</a></div>
+				</div>
+			</section>
+
+			<section class="closing" aria-labelledby="closing-title">
+				<p class="eyebrow">Ven a celebrar con nosotros</p>
+				<h2 id="closing-title">Hagamos<br />magia juntos</h2>
+				<p>Nos encantará celebrar este dulce momento contigo.</p>
+			</section>
+		</main>
+		<footer>Hecha con mucho amor para un primer cumpleaños muy especial ✿</footer>
+	</body>
+</html>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(html) { scroll-behavior: smooth; }
+	:global(body) { margin: 0; color: #594139; background: #fffaf6; font-family: 'DM Sans', sans-serif; }
+	main { overflow: hidden; }
+	.hero { position: relative; min-height: 670px; display: grid; place-content: start center; padding: 76px 24px 0; overflow: hidden; text-align: center; background: radial-gradient(circle at 50% 7%, #fffefa 0 14%, transparent 36%), #f8dce1; }
+	.hero::before, .hero::after { content: ''; position: absolute; width: 260px; height: 260px; border: 1px solid rgba(90, 65, 57, .16); border-radius: 50%; }.hero::before { top: -140px; left: -84px; }.hero::after { right: -122px; bottom: -110px; }
+	.hero-copy { position: relative; z-index: 2; }.hero-animals { position: absolute; z-index: 1; bottom: 0; left: 50%; width: min(100%, 920px); max-height: 42%; height: auto; object-fit: contain; transform: translateX(-50%); mix-blend-mode: multiply; }
+	.eyebrow, .section-heading p { margin: 0; color: #7e7660; font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+	.join-us { margin: 28px 0 5px; font-family: 'Fraunces', serif; font-size: 1.1rem; } h1, h2, h3 { margin: 0; font-family: 'Fraunces', serif; font-weight: 600; line-height: .95; letter-spacing: -.055em; } h1 { font-size: clamp(3.55rem, 11.5vw, 6.4rem); color: #6a473d; } h1 em, h3 em { color: #9b735f; font-weight: 600; }
+	.hero-note { max-width: 300px; margin: 22px auto 0; line-height: 1.55; font-size: .98rem; }
+	.timeline { max-width: 860px; padding: 82px 22px 58px; margin: auto; }.timeline-heading { max-width: 460px; margin: 0 auto 54px; text-align: center; }.timeline-heading > span, .section-heading span { color: #9aae8b; font-size: 1.3rem; }.timeline-heading h2 { margin: 13px 0 16px; font-size: clamp(2.8rem, 8vw, 4.5rem); color: #6a473d; }.timeline-heading > p:last-child { margin: 0; color: #806b62; line-height: 1.6; }
+	.timeline-list { position: relative; }.timeline-list::before { position: absolute; top: 5px; bottom: 5px; left: 50%; width: 1px; content: ''; background: #dfd4c8; transform: translateX(-50%); }.month-card { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 22px; width: min(100%, 560px); margin: 0 auto 54px; padding: 28px 20px 22px; border: 1px solid rgba(184, 156, 140, .22); border-radius: 22px; background: #fffaf6; box-shadow: 0 10px 26px rgba(87, 62, 51, .06); }.month-count { position: absolute; z-index: 2; top: -33px; left: -8px; display: grid; width: 78px; height: 78px; place-items: center; border: 5px solid #fffaf6; border-radius: 50%; color: #fffaf6; background: #a8796d; font-family: 'Fraunces', serif; font-size: 2.35rem; line-height: 1; }.month-photo { display: grid; width: min(100%, 285px); min-height: 235px; place-items: center; justify-self: center; border: 10px solid #fffaf6; outline: 1px solid #c9aa9d; color: #93786e; text-align: center; background: linear-gradient(145deg, #eed4d5, #f9e9de); box-shadow: 0 8px 18px rgba(87, 62, 51, .09); }.month-photo span { padding: 10px 14px; border: 1px solid rgba(132, 98, 87, .22); border-radius: 99px; background: rgba(255, 250, 246, .62); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }.frame-1 .month-photo { border-radius: 150px 150px 18px 18px; background: linear-gradient(145deg, #e4ebda, #c7d7b8); }.frame-2 .month-photo { width: 215px; min-height: 215px; border-radius: 50%; background: linear-gradient(145deg, #f1e2c9, #dfc49d); }.frame-3 .month-photo { width: 190px; min-height: 190px; margin: 21px auto; transform: rotate(45deg); background: linear-gradient(145deg, #e0cbd0, #f5e7d9); }.frame-3 .month-photo span { transform: rotate(-45deg); }.month-copy { align-self: center; padding: 4px 8px 8px; }.month-copy h3 { margin: 10px 0 10px; font-size: 2.05rem; color: #6e4b40; }.month-copy > p:last-child { margin: 0; color: #89766d; line-height: 1.55; }.month-twelve { display: block; min-height: 280px; margin-top: 10px; padding: 72px 32px 36px; border: 0; text-align: center; background: #f2e5d7; }.month-twelve .month-count { left: 50%; transform: translateX(-50%); }.month-twelve .month-copy h3 { font-size: clamp(2.7rem, 9vw, 4.2rem); }
+	.animal-pause { position: relative; z-index: 1; width: min(185px, 52vw); margin: -2px auto 48px; text-align: center; }.animal-pause img { display: block; width: 100%; height: auto; border: 5px solid #fffaf6; border-radius: 18px; box-shadow: 0 8px 20px rgba(87, 62, 51, .1); }.animal-pause figcaption { margin-top: 9px; color: #88816d; font-family: 'Fraunces', serif; font-size: .88rem; }
+	.details { max-width: 820px; padding: 58px 22px 76px; margin: auto; }.section-heading { display: flex; align-items: center; justify-content: center; gap: 9px; text-align: center; }.date-card { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 600px; padding: 28px; margin: 30px auto 0; text-align: center; border-radius: 26px; background: #f3eee5; box-shadow: 0 10px 25px rgba(87, 62, 51, .07); }.date-card > div:not(.divider) { display: grid; gap: 7px; }.label { color: #a37a6c; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }.date-card strong { font-family: 'Fraunces', serif; font-size: 1.25rem; }.date-card a { color: #6b8466; font-size: .9rem; }.divider { height: 1px; background: #d8cdbc; }
+	.closing { display: grid; min-height: 370px; place-content: center; padding: 74px 24px; color: #fffaf6; text-align: center; background: #759170; }.closing .eyebrow { color: #e7e5c9; }.closing h2 { margin: 15px 0; font-size: clamp(3rem, 10vw, 4.7rem); }.closing p:not(.eyebrow) { max-width: 290px; margin: 0; line-height: 1.55; } footer { padding: 22px; color: #947c71; text-align: center; font-size: .73rem; background: #fffaf6; }
+	@media (min-width: 650px) { .hero { min-height: 720px; }.hero-animals { width: min(100%, 1080px); max-height: 56%; }.month-card { grid-template-columns: 1.1fr .9fr; align-items: center; }.month-card.is-even { grid-template-columns: .9fr 1.1fr; }.month-card.is-even .month-photo { order: 2; }.month-card.is-even .month-copy { order: 1; text-align: right; }.month-count { left: 50%; transform: translateX(-50%); }.month-twelve { display: block; }.date-card { grid-template-columns: 1fr auto 1fr; align-items: center; text-align: left; }.date-card > div:last-child { text-align: right; }.divider { width: 1px; height: 72px; } }
+</style>
