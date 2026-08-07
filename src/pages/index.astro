@@ -8,6 +8,8 @@ const party = {
 	mapUrl: 'https://maps.app.goo.gl/bJF9kzXTS4cCArTo9',
 };
 
+const base = import.meta.env.BASE_URL;
+
 const monthStories = [
 	['Llegaste a nuestra vida', 'Y todo cambió de la manera más hermosa.'],
 	['Te fuimos conociendo', 'Cada mirada tuya nos llenó el corazón.'],
@@ -32,9 +34,9 @@ const months = Array.from({ length: 12 }, (_, index) => ({
 }));
 
 const animalBreaks: Record<number, { image: string; alt: string; note: string }> = {
-	3: { image: '/images/conejito-mia.png', alt: 'Ilustración de un conejito entre flores', note: 'Tres meses de dulzura' },
-	6: { image: '/images/zorrito-mia.png', alt: 'Ilustración de un zorrito entre flores', note: 'Seis meses de descubrimientos' },
-	9: { image: '/images/venadito-mia.png', alt: 'Ilustración de un venadito entre flores', note: 'Nueve meses de momentos inolvidables' },
+	3: { image: `${base}/images/conejito-mia.png`, alt: 'Ilustración de un conejito entre flores', note: 'Tres meses de dulzura' },
+	6: { image: `${base}/images/zorrito-mia.png`, alt: 'Ilustración de un zorrito entre flores', note: 'Seis meses de descubrimientos' },
+	9: { image: `${base}/images/venadito-mia.png`, alt: 'Ilustración de un venadito entre flores', note: 'Nueve meses de momentos inolvidables' },
 };
 ---
 
@@ -58,7 +60,7 @@ const animalBreaks: Record<number, { image: string; alt: string; note: string }>
 					<h1 id="invitation-title">El primer año<br />de <em>Mia Isabella</em></h1>
 					<p class="hero-note">Acompáñanos en un pequeño recorrido por los momentos que hicieron de este año algo inolvidable.</p>
 				</div>
-				<img class="hero-animals" src="/images/bosque-mia.png" alt="Ilustración de un conejito, un zorrito y un venadito entre flores silvestres" />
+				<img class="hero-animals" src={`${base}/images/bosque-mia.png`} alt="Ilustración de un conejito, un zorrito y un venadito entre flores silvestres" />
 			</section>
 
 			<section class="timeline" id="timeline" aria-labelledby="timeline-title">
