@@ -9,9 +9,13 @@ const party = {
 };
 
 const base = import.meta.env.BASE_URL;
+const photoFiles = [
+	'mes0.jpeg', 'mes1.jpeg', 'mes2.jpeg', 'mes3.jpeg',
+	'mes4.jpg', 'mes5.jpg', 'mes6.jpg', 'mes7.jpg',
+	'mes8.jpg', 'mes9.jpg', 'mes10.jpg', 'mes11.jpg',
+];
 
 const monthStories = [
-	['Llegaste a nuestra vida', 'Y todo cambió de la manera más hermosa.'],
 	['Te fuimos conociendo', 'Cada mirada tuya nos llenó el corazón.'],
 	['Tus primeras sonrisas', 'Iluminaron todos nuestros días.'],
 	['Un mundo por descubrir', 'Tus ojitos curiosos no se perdían de nada.'],
@@ -21,17 +25,30 @@ const monthStories = [
 	['Risas que contagian', 'Tu alegría se volvió nuestra favorita.'],
 	['Pequeña exploradora', 'Todo era nuevo y maravilloso a tu lado.'],
 	['Más abrazos, más amor', 'Nuestros días se llenaron de ternura.'],
+	['Cada día más grande', 'Y cada día más llena de luz.'],
 	['Casi un añito', 'Esperando celebrar el primer capítulo de tu historia.'],
 ];
 
-const months = Array.from({ length: 12 }, (_, index) => ({
-	number: String(index + 1).padStart(2, '0'),
-	label: `Mes ${index + 1}`,
-	placeholder: `Foto del mes ${index + 1}`,
-	frame: `frame-${index % 4}`,
-	title: monthStories[index]?.[0],
-	message: monthStories[index]?.[1],
-}));
+const months = [
+	{
+		number: '00',
+		label: 'Recién nacida',
+		placeholder: 'Foto de recién nacida',
+		photo: photoFiles[0],
+		frame: 'frame-0',
+		title: 'Llegaste a nuestra vida',
+		message: 'Y todo cambió de la manera más hermosa.',
+	},
+	...Array.from({ length: 12 }, (_, index) => ({
+		number: String(index + 1).padStart(2, '0'),
+		label: `Mes ${index + 1}`,
+		placeholder: `Foto del mes ${index + 1}`,
+		photo: photoFiles[index + 1],
+		frame: `frame-${(index + 1) % 4}`,
+		title: monthStories[index]?.[0],
+		message: monthStories[index]?.[1],
+	})),
+];
 
 const animalBreaks: Record<number, { image: string; alt: string; note: string }> = {
 	3: { image: `${base}/images/conejito-mia.png`, alt: 'Ilustración de un conejito entre flores', note: 'Tres meses de dulzura' },
@@ -76,7 +93,7 @@ const animalBreaks: Record<number, { image: string; alt: string; note: string }>
 						<>
 							<article class:list={['month-card', month.frame, { 'is-even': index % 2 === 1, 'month-twelve': month.number === '12' }]}>
 								<div class="month-count" aria-hidden="true">{month.number}</div>
-								{month.number !== '12' && <div class="month-photo"><span>{month.placeholder}</span></div>}
+								{month.photo && <div class="month-photo"><img src={`${base}/images/birthdays/${month.photo}`} alt={`Mia Isabella — ${month.label.toLowerCase()}`} loading="lazy" /></div>}
 								<div class="month-copy">
 									<p class="eyebrow">{month.label}</p>
 									{month.number === '12' ? (
@@ -86,10 +103,10 @@ const animalBreaks: Record<number, { image: string; alt: string; note: string }>
 									)}
 								</div>
 							</article>
-							{animalBreaks[index + 1] && (
+							{animalBreaks[Number(month.number)] && (
 								<figure class="animal-pause">
-									<img src={animalBreaks[index + 1].image} alt={animalBreaks[index + 1].alt} loading="lazy" />
-									<figcaption>{animalBreaks[index + 1].note}</figcaption>
+									<img src={animalBreaks[Number(month.number)].image} alt={animalBreaks[Number(month.number)].alt} loading="lazy" />
+									<figcaption>{animalBreaks[Number(month.number)].note}</figcaption>
 								</figure>
 							)}
 						</>
@@ -111,6 +128,13 @@ const animalBreaks: Record<number, { image: string; alt: string; note: string }>
 				<h2 id="closing-title">Hagamos<br />magia juntos</h2>
 				<p>Nos encantará celebrar este dulce momento contigo.</p>
 			</section>
+
+			<section class="gifts" aria-labelledby="gifts-title">
+				<div class="gift-flower" aria-hidden="true">✿</div>
+				<p class="eyebrow">Un detallito para Mia</p>
+				<h2 id="gifts-title">Tu presencia es<br />lo más importante</h2>
+				<p>Pero si quieres darme un regalo para celebrar, uso talla de 12 meses en adelante y pañales de etapa 4.</p>
+			</section>
 		</main>
 		<footer>Hecha con mucho amor para un primer cumpleaños muy especial ✿</footer>
 	</body>
@@ -128,9 +152,10 @@ const animalBreaks: Record<number, { image: string; alt: string; note: string }>
 	.join-us { margin: 28px 0 5px; font-family: 'Fraunces', serif; font-size: 1.1rem; } h1, h2, h3 { margin: 0; font-family: 'Fraunces', serif; font-weight: 600; line-height: .95; letter-spacing: -.055em; } h1 { font-size: clamp(3.55rem, 11.5vw, 6.4rem); color: #6a473d; } h1 em, h3 em { color: #9b735f; font-weight: 600; }
 	.hero-note { max-width: 300px; margin: 22px auto 0; line-height: 1.55; font-size: .98rem; }
 	.timeline { max-width: 860px; padding: 82px 22px 58px; margin: auto; }.timeline-heading { max-width: 460px; margin: 0 auto 54px; text-align: center; }.timeline-heading > span, .section-heading span { color: #9aae8b; font-size: 1.3rem; }.timeline-heading h2 { margin: 13px 0 16px; font-size: clamp(2.8rem, 8vw, 4.5rem); color: #6a473d; }.timeline-heading > p:last-child { margin: 0; color: #806b62; line-height: 1.6; }
-	.timeline-list { position: relative; }.timeline-list::before { position: absolute; top: 5px; bottom: 5px; left: 50%; width: 1px; content: ''; background: #dfd4c8; transform: translateX(-50%); }.month-card { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 22px; width: min(100%, 560px); margin: 0 auto 54px; padding: 28px 20px 22px; border: 1px solid rgba(184, 156, 140, .22); border-radius: 22px; background: #fffaf6; box-shadow: 0 10px 26px rgba(87, 62, 51, .06); }.month-count { position: absolute; z-index: 2; top: -33px; left: -8px; display: grid; width: 78px; height: 78px; place-items: center; border: 5px solid #fffaf6; border-radius: 50%; color: #fffaf6; background: #a8796d; font-family: 'Fraunces', serif; font-size: 2.35rem; line-height: 1; }.month-photo { display: grid; width: min(100%, 285px); min-height: 235px; place-items: center; justify-self: center; border: 10px solid #fffaf6; outline: 1px solid #c9aa9d; color: #93786e; text-align: center; background: linear-gradient(145deg, #eed4d5, #f9e9de); box-shadow: 0 8px 18px rgba(87, 62, 51, .09); }.month-photo span { padding: 10px 14px; border: 1px solid rgba(132, 98, 87, .22); border-radius: 99px; background: rgba(255, 250, 246, .62); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }.frame-1 .month-photo { border-radius: 150px 150px 18px 18px; background: linear-gradient(145deg, #e4ebda, #c7d7b8); }.frame-2 .month-photo { width: 215px; min-height: 215px; border-radius: 50%; background: linear-gradient(145deg, #f1e2c9, #dfc49d); }.frame-3 .month-photo { width: 190px; min-height: 190px; margin: 21px auto; transform: rotate(45deg); background: linear-gradient(145deg, #e0cbd0, #f5e7d9); }.frame-3 .month-photo span { transform: rotate(-45deg); }.month-copy { align-self: center; padding: 4px 8px 8px; }.month-copy h3 { margin: 10px 0 10px; font-size: 2.05rem; color: #6e4b40; }.month-copy > p:last-child { margin: 0; color: #89766d; line-height: 1.55; }.month-twelve { display: block; min-height: 280px; margin-top: 10px; padding: 72px 32px 36px; border: 0; text-align: center; background: #f2e5d7; }.month-twelve .month-count { left: 50%; transform: translateX(-50%); }.month-twelve .month-copy h3 { font-size: clamp(2.7rem, 9vw, 4.2rem); }
+	.timeline-list { position: relative; }.timeline-list::before { position: absolute; top: 5px; bottom: 5px; left: 50%; width: 1px; content: ''; background: #dfd4c8; transform: translateX(-50%); }.month-card { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 22px; width: min(100%, 560px); margin: 0 auto 54px; padding: 28px 20px 22px; border: 1px solid rgba(184, 156, 140, .22); border-radius: 22px; background: #fffaf6; box-shadow: 0 10px 26px rgba(87, 62, 51, .06); }.month-count { position: absolute; z-index: 2; top: -33px; left: -8px; display: grid; width: 78px; height: 78px; place-items: center; border: 5px solid #fffaf6; border-radius: 50%; color: #fffaf6; background: #a8796d; font-family: 'Fraunces', serif; font-size: 2.35rem; line-height: 1; }.month-photo { display: grid; width: min(100%, 285px); min-height: 235px; place-items: center; justify-self: center; overflow: hidden; border: 10px solid #fffaf6; outline: 1px solid #c9aa9d; color: #93786e; text-align: center; background: linear-gradient(145deg, #eed4d5, #f9e9de); box-shadow: 0 8px 18px rgba(87, 62, 51, .09); }.month-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }.frame-0 .month-photo { width: 182px; min-height: 320px; border-radius: 112px 112px 18px 18px; }.frame-1 .month-photo { border-radius: 150px 150px 18px 18px; background: linear-gradient(145deg, #e4ebda, #c7d7b8); }.frame-2 .month-photo { width: 215px; min-height: 215px; border-radius: 50%; background: linear-gradient(145deg, #f1e2c9, #dfc49d); }.frame-3 .month-photo { width: 190px; min-height: 190px; margin: 21px auto; transform: rotate(45deg); background: linear-gradient(145deg, #e0cbd0, #f5e7d9); }.frame-3 .month-photo img { width: 145%; height: 145%; transform: rotate(-45deg); }.month-copy { align-self: center; padding: 4px 8px 8px; }.month-copy h3 { margin: 10px 0 10px; font-size: 2.05rem; color: #6e4b40; }.month-copy > p:last-child { margin: 0; color: #89766d; line-height: 1.55; }.month-twelve { display: block; min-height: 280px; margin-top: 10px; padding: 72px 32px 36px; border: 0; text-align: center; background: #f2e5d7; }.month-twelve .month-count { left: 50%; transform: translateX(-50%); }.month-twelve .month-copy h3 { font-size: clamp(2.7rem, 9vw, 4.2rem); }
 	.animal-pause { position: relative; z-index: 1; width: min(185px, 52vw); margin: -2px auto 48px; text-align: center; }.animal-pause img { display: block; width: 100%; height: auto; border: 5px solid #fffaf6; border-radius: 18px; box-shadow: 0 8px 20px rgba(87, 62, 51, .1); }.animal-pause figcaption { margin-top: 9px; color: #88816d; font-family: 'Fraunces', serif; font-size: .88rem; }
 	.details { max-width: 820px; padding: 58px 22px 76px; margin: auto; }.section-heading { display: flex; align-items: center; justify-content: center; gap: 9px; text-align: center; }.date-card { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 600px; padding: 28px; margin: 30px auto 0; text-align: center; border-radius: 26px; background: #f3eee5; box-shadow: 0 10px 25px rgba(87, 62, 51, .07); }.date-card > div:not(.divider) { display: grid; gap: 7px; }.label { color: #a37a6c; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }.date-card strong { font-family: 'Fraunces', serif; font-size: 1.25rem; }.date-card a { color: #6b8466; font-size: .9rem; }.divider { height: 1px; background: #d8cdbc; }
 	.closing { display: grid; min-height: 370px; place-content: center; padding: 74px 24px; color: #fffaf6; text-align: center; background: #759170; }.closing .eyebrow { color: #e7e5c9; }.closing h2 { margin: 15px 0; font-size: clamp(3rem, 10vw, 4.7rem); }.closing p:not(.eyebrow) { max-width: 290px; margin: 0; line-height: 1.55; } footer { padding: 22px; color: #947c71; text-align: center; font-size: .73rem; background: #fffaf6; }
+	.gifts { position: relative; display: grid; min-height: 350px; place-content: center; padding: 72px 28px; overflow: hidden; text-align: center; background: #f5e4df; }.gifts::before, .gifts::after { position: absolute; color: rgba(126, 150, 116, .23); font-size: 8rem; content: '❋'; }.gifts::before { top: -45px; left: -22px; }.gifts::after { right: -18px; bottom: -53px; }.gift-flower { position: relative; z-index: 1; color: #8ea184; font-size: 1.5rem; }.gifts h2 { position: relative; z-index: 1; margin: 12px 0 17px; font-size: clamp(2.55rem, 8.5vw, 4.15rem); color: #754f43; }.gifts p:not(.eyebrow) { position: relative; z-index: 1; max-width: 410px; margin: 0; color: #796860; line-height: 1.65; }.gifts .eyebrow { position: relative; z-index: 1; }
 	@media (min-width: 650px) { .hero { min-height: 720px; }.hero-animals { width: min(100%, 1080px); max-height: 56%; }.month-card { grid-template-columns: 1.1fr .9fr; align-items: center; }.month-card.is-even { grid-template-columns: .9fr 1.1fr; }.month-card.is-even .month-photo { order: 2; }.month-card.is-even .month-copy { order: 1; text-align: right; }.month-count { left: 50%; transform: translateX(-50%); }.month-twelve { display: block; }.date-card { grid-template-columns: 1fr auto 1fr; align-items: center; text-align: left; }.date-card > div:last-child { text-align: right; }.divider { width: 1px; height: 72px; } }
 </style>
